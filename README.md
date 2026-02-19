@@ -1,36 +1,101 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AutoZap Pro MVP (Next.js + Supabase + Asaas)
 
-## Getting Started
+MVP SaaS multi-tenant para:
+- Link na Bio publico
+- Formulario de orcamento que gera WhatsApp
+- Captura e gestao de leads
+- Dashboard logado
+- Paywall por assinatura com Asaas
 
-First, run the development server:
+## Stack
+- Next.js 16 (App Router) + TypeScript
+- TailwindCSS
+- Supabase (Auth, Postgres, RLS, Storage-ready)
+- Asaas (checkout/assinatura + webhook)
+
+## Estrutura principal
+- `supabase/schema.sql`: schema completo com RLS, policies, views publicas e funcao de lead publico
+- `src/lib/supabase/*`: clients browser/server/admin/middleware e tipos
+- `src/app/auth/page.tsx`: login/cadastro
+- `src/app/app/*`: dashboard e modulos logados (bio, orcamento, leads, billing)
+- `src/app/u/[slug]/page.tsx`: bio publica
+- `src/app/u/[slug]/orcamento/page.tsx`: formulario publico
+- `src/app/api/billing/checkout/route.ts`: cria checkout/assinatura no Asaas
+- `src/app/api/asaas/webhook/route.ts`: webhook idempotente
+- `src/middleware.ts`: protecao de rotas `/app/*`
+
+## Variaveis de ambiente
+Copie `.env.example` para `.env.local` e preencha:
+
+```bash
+cp .env.example .env.local
+```
+
+Campos obrigatorios:
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`
+- `ASAAS_API_KEY`
+- `ASAAS_WEBHOOK_SECRET` (recomendado)
+
+## Setup Supabase
+1. Crie um projeto no Supabase.
+2. Abra SQL Editor.
+3. Execute o arquivo `supabase/schema.sql` completo.
+4. Em Authentication > URL Configuration, ajuste o site URL para `http://localhost:3000`.
+
+## Rodando local
+1. Instale dependencias:
+
+```bash
+npm install
+```
+
+2. Rode o app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Fluxo MVP:
+- Abra `/auth` e crie conta
+- No primeiro login, tenant/slug sao criados automaticamente
+- Edite `/app/bio` e publique links
+- Configure `/app/orcamento`
+- Abra `/u/<slug>` e `/u/<slug>/orcamento`
+- Envie formulario para gerar lead e redirecionar ao WhatsApp
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Asaas
+### Checkout
+- Endpoint: `POST /api/billing/checkout`
+- Corpo: `{ "plan": "basic" | "pro" | "elite" }`
+- Retorno: `{ checkoutUrl }`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Webhook
+- Endpoint: `POST /api/asaas/webhook`
+- Idempotencia: tabela `webhook_events` por `external_id` unico
+- Mapeamento de status:
+  - recebido/confirmado: `active`
+  - atraso/falha: `past_due`
+  - cancelado: `canceled`
 
-## Learn More
+Configure no painel do Asaas a URL de webhook:
+- `https://SEU_DOMINIO/api/asaas/webhook`
+- com token igual ao `ASAAS_WEBHOOK_SECRET`
 
-To learn more about Next.js, take a look at the following resources:
+## Regras de paywall implementadas
+- Se `subscriptions.status != active`, criacao de recursos fica bloqueada
+- Limites por plano (quando ativo):
+  - basic: ate 5 links e 200 leads/mes
+  - pro: ate 15 links e 2.000 leads/mes
+  - elite: ilimitado no MVP
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Seguranca
+- RLS habilitado nas tabelas multi-tenant
+- Policies por `tenant_members` e `auth.uid()`
+- Rotas publicas leem apenas views com dados publicaveis
+- `whatsapp_number` nao e exposto nas views publicas
+- URL de links sanitizada para `http/https`
+- Numero WhatsApp validado em formato E.164 sem simbolos (somente digitos)
+- Mensagem do WhatsApp codificada uma unica vez
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

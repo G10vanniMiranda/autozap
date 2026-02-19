@@ -1,0 +1,79 @@
+0 verbose cli C:\Program Files\nodejs\node.exe C:\Users\giova\AppData\Roaming\npm\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.6.2
+2 info using node@v24.13.0
+3 silly config load:file:C:\Users\giova\AppData\Roaming\npm\node_modules\npm\npmrc
+4 silly config load:file:C:\dev\autozap-pro\.npmrc
+5 silly config load:file:C:\Users\giova\.npmrc
+6 silly config load:file:C:\Users\giova\AppData\Roaming\npm\etc\npmrc
+7 verbose title npm install
+8 verbose argv "install" "--cache" ".npm-cache"
+9 verbose logfile logs-max:10 dir:C:\dev\autozap-pro\.npm-cache\_logs\2026-02-17T19_18_43_304Z-
+10 verbose logfile C:\dev\autozap-pro\.npm-cache\_logs\2026-02-17T19_18_43_304Z-debug-0.log
+11 silly logfile done cleaning log files
+12 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+13 silly idealTree buildDeps
+14 silly fetch manifest eslint@^9
+15 silly packumentCache full:https://registry.npmjs.org/eslint cache-miss
+16 http fetch GET 200 https://registry.npmjs.org/npm 605ms
+17 http fetch GET 200 https://registry.npmjs.org/eslint 603ms (cache miss)
+18 silly fetch manifest eslint-config-next@16.1.6
+19 silly packumentCache full:https://registry.npmjs.org/eslint-config-next cache-miss
+20 http fetch GET 200 https://registry.npmjs.org/eslint-config-next 475ms (cache miss)
+21 silly placeDep ROOT eslint@ REPLACE for: autozap-pro@0.1.0 want: ^9
+22 silly placeDep ROOT eslint-config-next@ REPLACE for: autozap-pro@0.1.0 want: 16.1.6
+23 verbose type system
+24 verbose stack FetchError: Invalid response body while trying to fetch https://registry.npmjs.org/eslint: EPERM: operation not permitted, unlink 'C:\dev\autozap-pro\.npm-cache\_cacache\tmp\dfdca77a'
+24 verbose stack     at C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\minipass-fetch\lib\body.js:170:15
+24 verbose stack     at async Response.json (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\minipass-fetch\lib\body.js:75:17)
+24 verbose stack     at async RegistryFetcher.packument (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\pacote\lib\registry.js:98:25)
+24 verbose stack     at async RegistryFetcher.manifest (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\pacote\lib\registry.js:128:23)
+24 verbose stack     at async #fetchManifest (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:1227:20)
+24 verbose stack     at async #nodeFromEdge (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:1065:19)
+24 verbose stack     at async #buildDepStep (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:929:11)
+24 verbose stack     at async Arborist.buildIdealTree (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:182:7)
+24 verbose stack     at async Promise.all (index 1)
+24 verbose stack     at async Arborist.reify (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:114:5)
+25 error code EPERM
+26 error syscall unlink
+27 error path C:\dev\autozap-pro\.npm-cache\_cacache\tmp\dfdca77a
+28 error errno EPERM
+29 error FetchError: Invalid response body while trying to fetch https://registry.npmjs.org/eslint: EPERM: operation not permitted, unlink 'C:\dev\autozap-pro\.npm-cache\_cacache\tmp\dfdca77a'
+29 error     at C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\minipass-fetch\lib\body.js:170:15
+29 error     at async Response.json (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\minipass-fetch\lib\body.js:75:17)
+29 error     at async RegistryFetcher.packument (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\pacote\lib\registry.js:98:25)
+29 error     at async RegistryFetcher.manifest (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\pacote\lib\registry.js:128:23)
+29 error     at async #fetchManifest (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:1227:20)
+29 error     at async #nodeFromEdge (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:1065:19)
+29 error     at async #buildDepStep (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:929:11)
+29 error     at async Arborist.buildIdealTree (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\build-ideal-tree.js:182:7)
+29 error     at async Promise.all (index 1)
+29 error     at async Arborist.reify (C:\Users\giova\AppData\Roaming\npm\node_modules\npm\node_modules\@npmcli\arborist\lib\arborist\reify.js:114:5) {
+29 error   code: 'EPERM',
+29 error   errno: 'EPERM',
+29 error   syscall: 'unlink',
+29 error   path: 'C:\\dev\\autozap-pro\\.npm-cache\\_cacache\\tmp\\dfdca77a',
+29 error   type: 'system',
+29 error   requiredBy: '.'
+29 error }
+30 error
+30 error The operation was rejected by your operating system.
+30 error It's possible that the file was already in use (by a text editor or antivirus),
+30 error or that you lack permissions to access it.
+30 error
+30 error If you believe this might be a permissions issue, please double-check the
+30 error permissions of the file and its containing directories, or try running
+30 error the command again as root/Administrator.
+31 silly unfinished npm timer reify 1771355923645
+32 silly unfinished npm timer reify:loadTrees 1771355923647
+33 verbose cwd C:\dev\autozap-pro
+34 verbose os Windows_NT 10.0.26200
+35 verbose node v24.13.0
+36 verbose npm  v11.6.2
+37 notice
+37 notice New minor version of npm available! 11.6.2 -> 11.10.0
+37 notice Changelog: https://github.com/npm/cli/releases/tag/v11.10.0
+37 notice To update run: npm install -g npm@11.10.0
+37 notice  { force: true, Symbol(proc-log.meta): true }
+38 verbose exit 1
+39 verbose code 1
+40 error A complete log of this run can be found in: C:\dev\autozap-pro\.npm-cache\_logs\2026-02-17T19_18_43_304Z-debug-0.log
