@@ -99,3 +99,7 @@ Configure no painel do Asaas a URL de webhook:
 - Numero WhatsApp validado em formato E.164 sem simbolos (somente digitos)
 - Mensagem do WhatsApp codificada uma unica vez
 
+## Placeholders da landing
+- Voce pode adicionar as imagens de preview em public/preview-bio.png e public/preview-dashboard.png.
+- A landing ja referencia esses nomes como placeholders na secao de demo.
+

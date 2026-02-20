@@ -23,6 +23,7 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ sl
     notFound();
   }
 
+  const bioTitle = bio.title;
   const fields = Array.isArray(quote.fields) ? (quote.fields as unknown as QuoteField[]) : [];
 
   async function submitAction(formData: FormData) {
@@ -44,7 +45,7 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ sl
     const itemsText = entries.filter((item) => item.value).map((item) => `- ${item.label}: ${item.value}`);
 
     const messageLines = [
-      `Novo pedido de orcamento (${bio.title})`,
+      `Novo pedido de orcamento (${bioTitle})`,
       `Nome: ${name}`,
       phone ? `Telefone: ${phone}` : "",
       ...itemsText,
@@ -75,7 +76,7 @@ export default async function PublicQuotePage({ params }: { params: Promise<{ sl
   return (
     <main className="mx-auto min-h-screen w-full max-w-xl p-4">
       <section className="card space-y-4">
-        <h1 className="text-2xl font-bold">Orcamento - {bio.title}</h1>
+        <h1 className="text-2xl font-bold">Orcamento - {bioTitle}</h1>
         <p className="text-sm text-slate-600">{quote.intro_text ?? "Preencha para continuar no WhatsApp."}</p>
 
         <form action={submitAction} className="space-y-3">

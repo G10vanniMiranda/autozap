@@ -37,18 +37,22 @@ export async function ensureTenantForUser() {
 
   const { data: membership } = await supabase
     .from("tenant_members")
-    .select("tenant_id, role, tenants(*)")
+    .select("tenant_id, role")
     .eq("user_id", user.id)
     .limit(1)
     .maybeSingle();
 
-  if (membership?.tenants) {
-    return {
-      supabase,
-      user,
-      tenant: membership.tenants as Tenant,
-      role: membership.role,
-    };
+  if (membership?.tenant_id) {
+    const { data: existingTenant } = await supabase.from("tenants").select("*").eq("id", membership.tenant_id).maybeSingle();
+
+    if (existingTenant) {
+      return {
+        supabase,
+        user,
+        tenant: existingTenant as Tenant,
+        role: membership.role,
+      };
+    }
   }
 
   const preferredSlug = user.user_metadata?.desired_slug as string | undefined;

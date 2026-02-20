@@ -8,7 +8,7 @@ export async function middleware(request: NextRequest) {
   if (isAppRoute && !user) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/auth";
-    redirectUrl.searchParams.set("error", "Faça login para acessar o dashboard.");
+    redirectUrl.searchParams.set("error", "Faca login para acessar o dashboard.");
     return NextResponse.redirect(redirectUrl);
   }
 
@@ -18,4 +18,3 @@ export async function middleware(request: NextRequest) {
 export const config = {
   matcher: ["/app/:path*"],
 };
-

@@ -26,18 +26,17 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Plano invalido." }, { status: 400 });
     }
 
-    const { data: membership } = await supabase
-      .from("tenant_members")
-      .select("tenant_id, tenants(name)")
-      .eq("user_id", user.id)
-      .limit(1)
-      .maybeSingle();
+    const { data: membership } = await supabase.from("tenant_members").select("tenant_id").eq("user_id", user.id).limit(1).maybeSingle();
 
     if (!membership) {
       return NextResponse.json({ error: "Tenant nao encontrado." }, { status: 404 });
     }
 
     const tenantId = membership.tenant_id;
+    const [{ data: tenant }, { data: profile }] = await Promise.all([
+      supabase.from("tenants").select("name").eq("id", tenantId).maybeSingle(),
+      supabase.from("profiles").select("full_name, email").eq("user_id", user.id).maybeSingle(),
+    ]);
 
     const { data: existingSub } = await supabase.from("subscriptions").select("*").eq("tenant_id", tenantId).maybeSingle();
 
@@ -45,7 +44,7 @@ export async function POST(request: Request) {
 
     if (!customerId) {
       const customer = await createAsaasCustomer({
-        name: membership.tenants?.name ?? profile?.full_name ?? "Cliente",
+        name: tenant?.name ?? profile?.full_name ?? "Cliente",
         email: profile?.email ?? user.email ?? "cliente@example.com",
         externalReference: tenantId,
       });
@@ -81,9 +80,3 @@ export async function POST(request: Request) {
     );
   }
 }
-
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("full_name, email")
-      .eq("user_id", user.id)
-      .maybeSingle();

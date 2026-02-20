@@ -1,11 +1,19 @@
 ﻿"use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { supabaseBrowserClient } from "@/lib/supabase/browser";
 import { isValidSlug, slugify } from "@/lib/validators";
 
 export default function AuthPage() {
+  return (
+    <Suspense fallback={<main className="min-h-screen bg-[radial-gradient(circle_at_10%_10%,#dbeafe_0%,#f8fafc_42%,#ffffff_100%)] p-4 md:p-8" />}>
+      <AuthPageContent />
+    </Suspense>
+  );
+}
+
+function AuthPageContent() {
   const router = useRouter();
   const search = useSearchParams();
   const [email, setEmail] = useState("");

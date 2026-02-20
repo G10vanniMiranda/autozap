@@ -24,6 +24,7 @@ export interface Database {
           name?: string;
           slug?: string;
         };
+        Relationships: [];
       };
       tenant_members: {
         Row: {
@@ -41,6 +42,7 @@ export interface Database {
         Update: {
           role?: string;
         };
+        Relationships: [];
       };
       profiles: {
         Row: {
@@ -59,6 +61,7 @@ export interface Database {
           full_name?: string | null;
           email?: string | null;
         };
+        Relationships: [];
       };
       bio_pages: {
         Row: {
@@ -81,6 +84,7 @@ export interface Database {
           avatar_url?: string | null;
           updated_at?: string;
         };
+        Relationships: [];
       };
       bio_links: {
         Row: {
@@ -107,6 +111,7 @@ export interface Database {
           position?: number;
           is_active?: boolean;
         };
+        Relationships: [];
       };
       quote_forms: {
         Row: {
@@ -132,6 +137,7 @@ export interface Database {
           redirect_mode?: string;
           updated_at?: string;
         };
+        Relationships: [];
       };
       leads: {
         Row: {
@@ -164,6 +170,7 @@ export interface Database {
           meta?: Json;
           status?: LeadStatus;
         };
+        Relationships: [];
       };
       subscriptions: {
         Row: {
@@ -195,6 +202,7 @@ export interface Database {
           current_period_end?: string | null;
           updated_at?: string;
         };
+        Relationships: [];
       };
       webhook_events: {
         Row: {
@@ -214,6 +222,7 @@ export interface Database {
         Update: {
           payload?: Json;
         };
+        Relationships: [];
       };
     };
     Views: {
@@ -224,6 +233,7 @@ export interface Database {
           bio: string | null;
           avatar_url: string | null;
         };
+        Relationships: [];
       };
       public_links: {
         Row: {
@@ -232,6 +242,7 @@ export interface Database {
           url: string;
           position: number;
         };
+        Relationships: [];
       };
       public_quote_forms: {
         Row: {
@@ -239,6 +250,7 @@ export interface Database {
           intro_text: string | null;
           fields: Json;
         };
+        Relationships: [];
       };
     };
     Functions: {
@@ -255,6 +267,8 @@ export interface Database {
         }[];
       };
     };
+    Enums: Record<never, never>;
+    CompositeTypes: Record<never, never>;
   };
 }
 

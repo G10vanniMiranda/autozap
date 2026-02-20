@@ -146,6 +146,7 @@ export default function HomePage() {
       <section id="demo" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 pb-14 md:px-6">
         <h2 className="text-3xl font-bold text-white">Demo do produto</h2>
         <p className="mt-2 text-slate-300">Preview do que voce publica e do que acompanha no painel.</p>
+        <p className="mt-1 text-xs text-slate-400">Troque os placeholders por `public/preview-bio.png` e `public/preview-dashboard.png`.</p>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           <article className="rounded-2xl border border-slate-800 bg-[#020817]/45 p-5">
             <h3 className="text-lg font-semibold text-white">Bio Page publica</h3>
@@ -206,7 +207,7 @@ export default function HomePage() {
 
       <footer className="border-t border-slate-800">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-slate-400 md:flex-row md:items-center md:justify-between md:px-6">
-          <p>© {new Date().getFullYear()} AutoZap Pro. Todos os direitos reservados.</p>
+          <p>(c) {new Date().getFullYear()} AutoZap Pro. Todos os direitos reservados.</p>
           <div className="flex flex-wrap gap-4">
             <Link href="/#planos" className="hover:text-slate-200">
               Planos
@@ -232,4 +233,3 @@ export default function HomePage() {
     </main>
   );
 }
-
